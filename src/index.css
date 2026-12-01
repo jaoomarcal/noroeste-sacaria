@@ -1,0 +1,128 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-navy: #102a54;
+  --color-royal: #1e3f73;
+  --color-emerald: #135d3b;
+  --color-emerald-light: #1a7a4e;
+  --color-gold: #d4af37;
+  --color-gold-deep: #c59b27;
+  --color-offwhite: #f8f9fa;
+  --color-mist: #f5f6f8;
+  --color-ink: #1f2937;
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-offwhite font-sans text-ink antialiased;
+    overflow-x: hidden;
+  }
+  section[id],
+  footer[id] {
+    scroll-margin-top: 6.5rem;
+  }
+  ::selection {
+    @apply bg-navy text-white;
+  }
+}
+
+@layer components {
+  /* ---------- Fundo do site: pano branco alvejado ---------- */
+  .cloth-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.38), rgb(255 255 255 / 0.38)),
+      url('/media/textura-branca-bg.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+  @media (orientation: portrait) {
+    .cloth-backdrop {
+      background-image:
+        linear-gradient(rgb(255 255 255 / 0.38), rgb(255 255 255 / 0.38)),
+        url('/media/textura-branca-bg-mobile.jpg');
+    }
+  }
+
+  /* ---------- Detalhes em pano xadrez azul ---------- */
+  .bg-plaid {
+    background-color: var(--color-navy);
+    background-image:
+      linear-gradient(rgb(16 42 84 / 0.84), rgb(16 42 84 / 0.84)),
+      url('/media/textura-xadrez.jpg');
+    background-size: auto, 520px auto;
+    background-position: center;
+  }
+  .bg-plaid-soft {
+    background-color: var(--color-royal);
+    background-image:
+      linear-gradient(rgb(16 42 84 / 0.62), rgb(16 42 84 / 0.62)),
+      url('/media/textura-xadrez.jpg');
+    background-size: auto, 360px auto;
+    background-position: center;
+  }
+
+  /* ---------- Divisores ondulados por máscara (sem emenda de cor) ---------- */
+  .wave-bottom,
+  .wave-top {
+    --wave-h: 48px;
+  }
+  @media (min-width: 640px) {
+    .wave-bottom,
+    .wave-top {
+      --wave-h: 80px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .wave-bottom,
+    .wave-top {
+      --wave-h: 110px;
+    }
+  }
+  .wave-bottom {
+    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 110' preserveAspectRatio='none'%3E%3Cpath d='M0,0 H1440 V58 C1320,70 1200,25 1040,18 C860,10 720,56 540,84 C360,112 180,108 0,64 Z'/%3E%3C/svg%3E");
+    -webkit-mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--wave-h) + 1px) no-repeat,
+      var(--wave) bottom / 100% var(--wave-h) no-repeat;
+    mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--wave-h) + 1px) no-repeat,
+      var(--wave) bottom / 100% var(--wave-h) no-repeat;
+  }
+  .wave-top {
+    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 110' preserveAspectRatio='none'%3E%3Cpath d='M0,46 C180,2 360,0 540,26 C720,54 860,100 1040,92 C1200,85 1320,40 1440,52 V110 H0 Z'/%3E%3C/svg%3E");
+    -webkit-mask:
+      var(--wave) top / 100% var(--wave-h) no-repeat,
+      linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--wave-h) + 1px) no-repeat;
+    mask:
+      var(--wave) top / 100% var(--wave-h) no-repeat,
+      linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--wave-h) + 1px) no-repeat;
+  }
+
+  .gold-rule {
+    @apply h-px bg-gradient-to-r from-transparent via-gold to-transparent;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold tracking-[0.28em] uppercase;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
