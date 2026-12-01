@@ -107,6 +107,14 @@
       linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--wave-h) + 1px) no-repeat;
   }
 
+  /* Esconde o botão de play nativo (iOS em modo economia de bateria) */
+  .hero-video::-webkit-media-controls,
+  .hero-video::-webkit-media-controls-start-playback-button,
+  .hero-video::-webkit-media-controls-overlay-play-button {
+    display: none !important;
+    -webkit-appearance: none;
+  }
+
   .gold-rule {
     @apply h-px bg-gradient-to-r from-transparent via-gold to-transparent;
   }

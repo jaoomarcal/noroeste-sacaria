@@ -1,20 +1,62 @@
+import { useEffect, useRef } from 'react'
 import { ArrowDown } from 'lucide-react'
 import { DEFAULT_MESSAGE, WHATSAPP_DISPLAY, whatsappUrl } from '../lib/contact'
 import { WhatsAppIcon } from './WhatsAppIcon'
 
+/**
+ * Garante o autoplay no celular:
+ * - o React não escreve o atributo `muted` no DOM, e o iOS exige o atributo para autoplay;
+ * - em modo economia de bateria/dados o navegador recusa play() — tentamos de novo
+ *   no primeiro toque/rolagem do usuário.
+ */
+function useMobileAutoplay() {
+  const ref = useRef<HTMLVideoElement>(null)
+
+  useEffect(() => {
+    const video = ref.current
+    if (!video) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    video.muted = true
+    video.defaultMuted = true
+    video.setAttribute('muted', '')
+    video.setAttribute('playsinline', '')
+    video.setAttribute('webkit-playsinline', '')
+
+    const events = ['touchstart', 'pointerdown', 'scroll', 'keydown'] as const
+    const removeListeners = () => events.forEach((e) => window.removeEventListener(e, resume))
+    function resume() {
+      video!.play().then(removeListeners, () => {})
+    }
+
+    video.play().catch(() => {
+      events.forEach((e) => window.addEventListener(e, resume, { passive: true }))
+    })
+    return removeListeners
+  }, [])
+
+  return ref
+}
+
 export function Hero() {
+  const videoRef = useMobileAutoplay()
+
   return (
     <section id="inicio" className="wave-bottom relative isolate overflow-hidden bg-offwhite">
       <div className="absolute inset-0 -z-10">
         <video
-          className="h-full w-full object-cover"
+          ref={videoRef}
+          className="hero-video pointer-events-none h-full w-full object-cover"
           autoPlay
           loop
           muted
           playsInline
-          preload="metadata"
+          preload="auto"
+          disablePictureInPicture
+          disableRemotePlayback
           poster="/media/textura-xadrez.jpg"
           aria-hidden="true"
+          tabIndex={-1}
         >
           <source src="/media/hero-video.mp4" type="video/mp4" />
         </video>
