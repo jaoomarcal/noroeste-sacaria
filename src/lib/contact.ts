@@ -8,4 +8,4 @@ export function whatsappUrl(message?: string) {
 }
 
 export const DEFAULT_MESSAGE =
-  'Olá, Noroeste Sacaria! Gostaria de saber mais sobre os panos de prato.'
+  'Olá, Noroeste Sacaria! Gostaria de saber mais sobre os panos de chão.'

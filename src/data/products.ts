@@ -55,7 +55,7 @@ export const products: Product[] = [
     width: 62,
     height: 40,
     image: '/media/products/xadrez.jpg',
-    description: 'O clássico pano de prato xadrez, no tamanho certo para o dia a dia.',
+    description: 'O clássico pano de chão xadrez, no tamanho certo para o dia a dia.',
   },
   {
     code: 'BM',

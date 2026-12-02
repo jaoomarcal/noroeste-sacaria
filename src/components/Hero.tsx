@@ -79,7 +79,7 @@ export function Hero() {
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-ink/75 sm:text-lg">
-            Panos de prato e limpeza em xadrez azul e branco alvejado, fabricados em 100% algodão para durar lavagem
+            Panos de chão e limpeza em xadrez azul e branco alvejado, fabricados em 100% algodão para durar lavagem
             após lavagem. Direto da fábrica para sua casa, seu comércio ou sua revenda.
           </p>
 
