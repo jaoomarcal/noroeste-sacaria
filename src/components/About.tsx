@@ -7,7 +7,7 @@ const story = [
     text: (
       <>
         A <strong className="font-semibold text-navy">Noroeste Sacaria</strong> nasceu da tradição têxtil do interior
-        paulista: fabricamos panos de prato e de limpeza com algodão selecionado, em xadrez azul e branco alvejado.
+        paulista: fabricamos panos de chão e de limpeza com algodão selecionado, em xadrez azul e branco alvejado.
       </>
     ),
   },
@@ -63,7 +63,7 @@ export function About() {
           <div className="overflow-hidden rounded-[2rem] shadow-2xl shadow-navy/15">
             <img
               src="/media/lifestyle-mix.jpg"
-              alt="Pilhas de panos de prato xadrez azul e branco alvejado"
+              alt="Pilhas de panos de chão xadrez azul e branco alvejado"
               loading="lazy"
               className="aspect-[4/3] w-full object-cover"
             />

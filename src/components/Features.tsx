@@ -33,7 +33,7 @@ export function Features() {
           <h2 className="mt-3 font-serif text-4xl font-semibold text-navy sm:text-5xl">Por que escolher a Noroeste Sacaria</h2>
           <div className="gold-rule mx-auto mt-6 w-40" />
           <p className="mt-6 text-ink/70">
-            Somos fabricantes de panos de prato e limpeza. Do fio à embalagem, cada peça passa pelo nosso cuidado —
+            Somos fabricantes de panos de chão e limpeza. Do fio à embalagem, cada peça passa pelo nosso cuidado —
             porque acreditamos em <em className="font-serif text-lg text-royal">“{SLOGAN}”</em>.
           </p>
         </div>
