@@ -65,7 +65,7 @@ export const products: Product[] = [
     width: 62,
     height: 40,
     image: '/media/products/branco.jpg',
-    description: 'Versátil e leve, perfeito para secar louças sem soltar fiapos.',
+    description: 'Versátil e leve, perfeito para a limpeza do dia a dia sem soltar fiapos.',
   },
   {
     code: 'XBIG',
